@@ -1,0 +1,47 @@
+# Applications, accelerators and Chimera integration
+
+_Initial evaluation December 22–23, 2026._
+
+| Application | Status |
+|---|---|
+| KDE Plasma / Cinnamon | Tested |
+| Brave / Chromium | Tested; software video decoding |
+| Kitty | Installed, preferred over Terminator |
+| Bazaar | Native aarch64 Flatpak installed |
+| Bambu Studio | com.bambulab.BambuStudio/aarch64/stable installed; reboot on launch |
+| ChatGPT | Browser working |
+| FreeCAD, Solidcraft, PrusaSlicer | Actual project tests pending |
+| Cursor, VS Code, KiCad, containers | Pending |
+| Fusion 360 | No native Linux ARM64 expectation |
+
+## Accelerators
+
+Adreno 690: potential Vulkan/OAS development target; compute workloads not benchmarked. Qualcomm video engine: V4L2 M2M mpv path documented, Armbian support pending. Qualcomm Hexagon NPU: [vendor development documentation](https://docs.radxa.com/en/dragon/q8b/app-dev/npu-dev); ONNX Runtime/QNN and inference experiments deferred until stable power. Hailo-8 M.2 owned but not installed; PCIe integration and comparative inference efficiency pending.
+
+## Chimera
+
+| Board | Architecture | Candidate role |
+|---|---|---|
+| Dragon Q8B (16 GB) | ARM64 | Primary workstation, ARM development and inference |
+| X2L (8 GB) | x86_64 | Compatibility and architecture-specific workloads |
+| VisionFive 2 | RISC-V | Portability and development |
+
+Q8B interactive performance suggests reversing original X2L-primary architecture, subject to stability and app qualification.
+
+## Power architecture
+
+Design around recommended 20 V/3.25 A external PD capability for qualification. Separate 12–20 V header allows alternative regulated DC input subject to verified ratings. Evaluate X-UPS1 and XUPS2 against measured peaks, converter ratings and safe battery discharge. Independent board switching could reduce idle consumption. Include storage, Hailo, fans, peripherals and conversion losses. No UPS qualified yet.
+
+## Test backlog
+
+- [ ] Official 65 W supply and cable qualification
+- [ ] PD and transient power measurements
+- [ ] 5K desktop and Bambu stability
+- [ ] Vendor vs edge driver comparison
+- [ ] Hardware 4K video decode
+- [ ] Representative CAD and slicer projects
+- [ ] Idle and workload power characterization
+- [ ] LUKS key handling and secure boot audit
+- [ ] NPU inference and efficiency
+- [ ] Hailo-8 PCIe integration
+- [ ] Battery and UPS qualification
