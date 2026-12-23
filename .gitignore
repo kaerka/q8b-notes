@@ -1,0 +1,14 @@
+# Avoid committing sensitive or machine-specific captures
+*.log
+*.core
+core
+coredump*
+*.img
+*.img.xz
+*.qcow2
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
