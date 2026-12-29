@@ -7,6 +7,7 @@ Checks whether a local model can do small tool-calling jobs, and how long they t
 ./run.sh 4b             # three rounds
 ./run.sh 2b             # smaller and faster
 THREADS=4 ./run.sh 4b --runs 1
+CPUS=0-3 ./run.sh 4b --runs 1      # Q8B: A78C cores only, slower reading but much cooler
 ./run.sh 4b --runs 1 --think    # let the model reason first
 ```
 

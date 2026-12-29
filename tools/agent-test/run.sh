@@ -2,11 +2,12 @@
 # Download llama.cpp and a model, start the server, run the tool-calling test, stop.
 # Usage: ./run.sh [2b|4b|9b] [agent_test.py options]
 #   THREADS=4 ./run.sh 4b --runs 1       CTX=8192 ./run.sh 9b
+#   CPUS=0-3 ./run.sh 4b --runs 1        one thread on each listed CPU only
 set -euo pipefail
 
 BUILD=b13368   # llama.cpp v1.2.0
 DIR=${AGENT_TEST_DIR:-$HOME/agent-test}
-PORT=${PORT:-18099}; CTX=${CTX:-16384}; THREADS=${THREADS:-}
+PORT=${PORT:-18099}; CTX=${CTX:-16384}; THREADS=${THREADS:-}; CPUS=${CPUS:-}
 HERE=$(cd "$(dirname "$0")" && pwd)
 
 SIZE=4b
@@ -32,6 +33,11 @@ fetch() {
   mv "$2.part" "$2"
 }
 
+if [ -n "$CPUS" ]; then
+  N=$(taskset -c "$CPUS" nproc) || { echo "cannot use CPUS=$CPUS" >&2; exit 1; }
+  THREADS=${THREADS:-$N}
+fi
+
 mkdir -p "$DIR" && cd "$DIR"
 TGZ=llama-$BUILD-bin-ubuntu-$ARCH.tar.gz
 fetch "https://github.com/ggml-org/llama.cpp/releases/download/$BUILD/$TGZ" "$TGZ" "$LSUM"
@@ -43,9 +49,9 @@ if curl -s -o /dev/null "http://127.0.0.1:$PORT/health"; then
   echo "port $PORT is already in use; stop that server or set PORT" >&2; exit 1
 fi
 STAMP=$(date +%Y%m%d-%H%M%S)
-echo "Starting $NAME (context $CTX, threads ${THREADS:-auto})"
+echo "Starting $NAME (context $CTX, threads ${THREADS:-auto}, CPUs ${CPUS:-all})"
 # -cram: the server's default prompt cache may grow to 8 GiB, too much for a 16 GB board.
-"llama-$BUILD/llama-server" -m "$MODEL" --host 127.0.0.1 --port "$PORT" -c "$CTX" -np 1 \
+${CPUS:+taskset -c "$CPUS"} "llama-$BUILD/llama-server" -m "$MODEL" --host 127.0.0.1 --port "$PORT" -c "$CTX" -np 1 \
   -cram 1024 --no-ui ${THREADS:+-t "$THREADS"} > "server-$STAMP.log" 2>&1 &
 SRV=$!
 trap 'kill $SRV 2>/dev/null || true; wait $SRV 2>/dev/null || true' EXIT
@@ -56,6 +62,6 @@ for _ in $(seq 300); do
 done
 [ -n "${READY:-}" ] || { echo "server did not start:" >&2; tail -20 "server-$STAMP.log" >&2; exit 1; }
 
-python3 "$HERE/agent_test.py" --url "http://127.0.0.1:$PORT" --label "$NAME-Q4_K_M $(uname -m) t=${THREADS:-auto}" \
+python3 "$HERE/agent_test.py" --url "http://127.0.0.1:$PORT" --label "$NAME-Q4_K_M $(uname -m) t=${THREADS:-auto} cpus=${CPUS:-all}" \
   --out "$DIR/results-$SIZE-$STAMP.json" "$@"
 echo "server peak RAM: $(awk '/VmHWM/{printf "%.1f GB", $2/1048576}' /proc/$SRV/status)"
