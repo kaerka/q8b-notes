@@ -16,7 +16,7 @@ These are experimental observations, not a validated hardware qualification repo
 | USB-C display | RayNeo glasses working over DisplayPort Alt Mode, with audio, as the only display |
 | Video | Smooth 4K VP9 software decoding; dedicated decoder pending |
 | Power | Stable through a 5-minute CPU soak on an Anker 100 W PD supply at about 18 V (24 W average, 32.1 W peak); official 65 W qualification pending |
-| Local LLM | Qwen2.5-1.5B q4 at about 24 tok/s on CPU. Qwen3.5-4B agent test passed 8/8. Four A78C cores read at about 21 to 23 tok/s and stay near 60 C; all-core reading reaches 95 C. |
+| Local LLM | Qwen2.5-1.5B q4 at about 24 tok/s on CPU. Qwen3.5-4B agent test passed 8/8. Four A78C cores passed the same agent test at 8/8, stayed at 63.5 C, and averaged 16.6 W. All-core reading reaches 95 C. |
 | Bambu Studio | Native aarch64 Flatpak installed; reboot on launch, cause unresolved |
 | NPU / Hailo-8 | Pending |
 

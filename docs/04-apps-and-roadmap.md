@@ -48,7 +48,7 @@ Design around recommended 20 V/3.25 A external PD capability for qualification. 
 - [x] CPU LLM inference baseline ([results](05-llm-inference.md))
 - [x] Local agent test with a 4B model: 8/8 passed ([results](../tools/agent-test/README.md#q8b-results))
 - [x] Tune llama.cpp thread count: 4 A78C threads stay cool; all-core reading hits 95 C ([results](05-llm-inference.md#reading-speed-and-the-cool-setup-december-29-2026))
-- [ ] Full agent test on `CPUS=0-3`
+- [x] Full agent test on `CPUS=0-3`: 8/8 passed, peak 63.5 C ([results](../tools/agent-test/README.md#q8b-results))
 - [ ] NPU inference and efficiency
 - [ ] Hailo-8 PCIe integration
 - [ ] Battery and UPS qualification

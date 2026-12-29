@@ -174,4 +174,18 @@ That setup wrote about as fast as the X1C cores, used less power, and stayed nea
 
 The owner found the Q8B snappy during these tests, including at 100% CPU load. The X2L feels sluggish even with no load.
 
-Not run: a full agent-test round on the A78C cores. Checked at 11:45 AM ET: no newer results file, and no test server still running. The NPU is not ready to run a model. The issue reply was left for later.
+### A78C agent test, December 29, 2026
+
+`CPUS=0-3 ./run.sh 4b --runs 1` ran from 11:53 AM to 12:06 PM ET. The server used 4 threads on CPUs 0-3. It passed 8/8, the same as the morning all-core round, and made the same tool calls on every task.
+
+| | All cores, morning | A78C cores |
+|---|---:|---:|
+| Average per task | 55.8 s | 96.3 s |
+| Reads | 45.3 tok/s | 20.2 tok/s |
+| Generates | 6.5 tok/s | 6.8 tok/s |
+| `long-log` | 221.9 s | 485.4 s |
+| Peak CPU | about 82 C seen in btop | 63.5 C |
+| Average board power | no log | 16.6 W |
+| Whole-board energy | no log | about 3.6 Wh |
+
+The power chip alarm and the hardware limiter counts did not change. The server peaked at 7.0 GB. The NPU is not ready to run a model. The issue reply was left for later.

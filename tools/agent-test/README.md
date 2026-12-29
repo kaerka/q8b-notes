@@ -40,9 +40,14 @@ December 29, 2026. Armbian Resolute, kernel 7.0.11, automatic thread count, one 
 
 | Model | Passed | Average per task | Reads | Generates | Server peak RAM |
 |---|---:|---:|---:|---:|---:|
-| Qwen3.5-4B Q4_K_M | 8/8 | 55.8 s | 45.3 tok/s | 6.5 tok/s | 7.0 GB |
+| Setup | Passed | Average per task | Reads | Generates | Server peak RAM |
+|---|---:|---:|---:|---:|---:|
+| 8 threads, all cores | 8/8 | 55.8 s | 45.3 tok/s | 6.5 tok/s | 7.0 GB |
+| 4 threads, A78C cores (`CPUS=0-3`) | 8/8 | 96.3 s | 20.2 tok/s | 6.8 tok/s | 7.0 GB |
 
-`long-log` took 221.9 s, about half of the whole round. The owner saw about 82 °C in btop. There is no power log from that run.
+The morning all-core round used the glasses. The owner saw about 82 °C in btop, and there is no power log from that run. `long-log` took 221.9 s.
+
+The A78C round ran from 11:53 AM to 12:06 PM ET, on HDMI, with the desktop in use. Both rounds made the same tool calls on every task. Peak CPU was 63.5 °C, average board power 16.6 W, and the whole board used about 3.6 Wh. `long-log` took 485.4 s.
 
 Later `llama-bench` runs on the same model, December 29, 2026:
 
@@ -52,7 +57,7 @@ Later `llama-bench` runs on the same model, December 29, 2026:
 | 4 threads, X1C cores | not finished | 7.5 to 8.5 tok/s | 95.0 C while reading, stopped | 31 W |
 | 4 threads, A78C cores (`CPUS=0-3`) | 20.8 to 23.3 tok/s | 7.83 tok/s | 60.5 C | 14 W |
 
-Runs that used the X1C cores were stopped at 90 C or 95 C. The A78C setup is the one that stayed cool. A full agent-test round on `CPUS=0-3` was not run. The only agent-test result is the morning 8-thread round.
+Runs that used the X1C cores were stopped at 90 C or 95 C. The A78C setup is the one that stayed cool, and it passed the full agent test.
 
 ## Reference results
 
