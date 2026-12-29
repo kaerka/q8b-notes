@@ -50,6 +50,8 @@ RayNeo display glasses worked when plugged directly into the Q8B's USB-C Display
 
 Comfort: the edges of the screen are hard to look at, and apps that put new text at the bottom (terminals, chat) keep the eyes there. Keeping windows away from the edges should help; not tested yet.
 
+They are slightly uncomfortable to wear for long periods, so the owner went back to an HDMI display afterwards. They suit short or mobile sessions better than all-day use.
+
 The Cursor desktop app in dark mode was far easier to read on the glasses than Cursor in the browser.
 
 Not recorded yet: glasses model, refresh rate and power draw.

@@ -135,3 +135,7 @@ Read from the running system (Armbian Resolute, kernel 7.0.11).
 - Since boot, Linux had held the X1C cores below full speed for about 211 seconds in total, mostly at 2.7 to 2.9 GHz. The cause and time were not recorded; `vbat` is the likely trigger.
 - The hardware's own limiter had also signalled 874 times for the X1C cores and never for the A78C cores. The count does not show whether heat or current was the cause.
 - The 90 C stop used in the tests above was a cautious choice, 20 C below shutdown.
+
+### Desktop feel under load, December 29, 2026
+
+The owner noticed no effect on the desktop during the thread comparison above, and compared it to a much larger desktop PC. The 8-thread writing runs lasted about 30 seconds each. The reading runs were stopped within seconds, so they are not a real test of this.
