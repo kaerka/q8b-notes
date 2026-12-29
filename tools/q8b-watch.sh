@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Usage: ./q8b-watch.sh [seconds] [logfile]   Ctrl+C prints a summary.
-# max_C is the hottest sensor on the board (named in hot_zone); cpu_C is the hottest CPU sensor.
+# max_C is the hottest live sensor (named in hot_zone); cpu_C is the hottest CPU sensor.
+# pmc8280c has no ADC channel, so it only reports coarse alarm steps (it can sit at 88 C while cool).
+# It is left out of max_C and logged as pmc_C.
 S=${SYSROOT:-}/sys
 INT=${1:-2}; LOG=${2:-q8b-$(date +%H%M%S).csv}
 for d in "$S"/class/hwmon/hwmon*; do
@@ -21,15 +23,15 @@ summary() {
   echo "saved: $LOG"; exit 0
 }
 trap summary INT TERM
-echo "epoch,time,sys_V,sys_A,sys_W,max_C,adapter_V,MHz,cpu_C,hot_zone" > "$LOG"
+echo "epoch,time,sys_V,sys_A,sys_W,max_C,adapter_V,MHz,cpu_C,hot_zone,pmc_C" > "$LOG"
 printf '%-8s %8s %8s %8s %6s %6s %8s  %-10s %s\n' TIME SYS_V SYS_A SYS_W MAX_C CPU_C ADAPT_V MHZ HOT_ZONE
 while :; do
   mhz=$(cat "$S"/devices/system/cpu/cpufreq/policy*/scaling_cur_freq 2>/dev/null | awk '{printf "%s%d",(NR>1?" ":""),$1/1000}')
-  read -r tc cpu zone < <(for z in "$S"/class/thermal/thermal_zone*; do
+  read -r tc cpu pmc zone < <(for z in "$S"/class/thermal/thermal_zone*; do
       echo "$(cat "$z/temp" 2>/dev/null || echo 0) $(cat "$z/type" 2>/dev/null)"
-    done | awk '$1>m||NR==1 {m=$1; z=$2} $2~/^cpu/ && $1>c {c=$1} END {print m+0, c+0, z}')
+    done | awk '$2=="pmc8280c-thermal" {p=$1; next} $1>m {m=$1; z=$2} $2~/^cpu/ && $1>c {c=$1} END {print m+0, c+0, p+0, z}')
   line=$(echo "$(rd "$P/in0_input") $(rd "$P/curr1_input") $(rd "$P/power1_input") ${tc:-0} $(rd "$A/in1_input")" |
-    awk -v e="$(date +%s)" -v t="$(date +%T)" -v f="$mhz" -v c="${cpu:-0}" -v z="$zone" '{printf "%s,%s,%.3f,%.3f,%.3f,%.1f,%.3f,%s,%.1f,%s",e,t,$1/1e3,$2/1e3,$3/1e6,$4/1e3,$5/1e3,f,c/1e3,z}')
+    awk -v e="$(date +%s)" -v t="$(date +%T)" -v f="$mhz" -v c="${cpu:-0}" -v z="$zone" -v p="${pmc:-0}" '{printf "%s,%s,%.3f,%.3f,%.3f,%.1f,%.3f,%s,%.1f,%s,%.1f",e,t,$1/1e3,$2/1e3,$3/1e6,$4/1e3,$5/1e3,f,c/1e3,z,p/1e3}')
   echo "$line" >> "$LOG"
   echo "$line" | awk -F, '{printf "%-8s %8s %8s %8s %6s %6s %8s  %-10s %s\n",$2,$3,$4,$5,$6,$9,$7,$8,$10}'
   sleep "$INT"

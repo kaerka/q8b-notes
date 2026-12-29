@@ -77,3 +77,17 @@ From reading the v0.1.4.1 source:
 - [ ] Repeat the soak with the 240 W-rated USB-C cable
 - [ ] Rock 5B (RK3588, 24 GB) and i9-9900K / RTX 4060 Ti comparison
 - [ ] NPU inference (needs different software; Oktin has no NPU backend)
+
+### NPU readiness, December 29, 2026
+
+Read-only check on Armbian Resolute, kernel 7.0.11. Not ready to run a model yet.
+
+- Working: the compute DSP is running, and the `fastrpc` module and `/dev/fastrpc-cdsp` are present.
+- Missing: user access (the device nodes are root-only), the FastRPC user libraries, the DSP shell files, Qualcomm QAIRT/Genie, its v68 libraries, and a v68 model.
+- Armbian's apt lists offer `fastrpc` 1.0.9-1. Not installed or tested. No QAIRT or Genie package was found in apt.
+
+### The 88 C power chip reading
+
+`pmc8280c-thermal` stayed at exactly 88.0 C for three minutes while the CPU averaged about 39 C. The device tree gives this sensor no ADC channel, so it reports coarse alarm steps instead of a live temperature.
+
+Its alarm had fired 16 times since boot, which suggests the chip did get hot enough to reach its first alarm level. When that happened was not recorded. Its warning trips are 95 C and 105 C.
