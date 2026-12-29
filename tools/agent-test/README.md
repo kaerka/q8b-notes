@@ -33,6 +33,16 @@ Results are checked by the final file contents or required facts. These are smal
 
 The file tools only reach a temporary directory, and there is no shell tool. `fix-bug` does run Python that the model wrote, as your user, with a 30-second limit. Use a container or a spare account if that matters.
 
+## Q8B results
+
+December 29, 2026. Armbian Resolute, kernel 7.0.11, automatic thread count, one round, with the RayNeo glasses attached and the desktop in use.
+
+| Model | Passed | Average per task | Reads | Generates | Server peak RAM |
+|---|---:|---:|---:|---:|---:|
+| Qwen3.5-4B Q4_K_M | 8/8 | 55.8 s | 45.3 tok/s | 6.5 tok/s | 7.0 GB |
+
+`long-log` took 221.9 s, about half of the whole round. The board briefly reached about 82 °C and did not reset. Thread count has not been tuned yet.
+
 ## Reference results
 
 From a 4-core x86_64 cloud VM, December 29, 2026, only to show the test works. **Not Q8B results.**

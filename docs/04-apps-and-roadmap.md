@@ -46,7 +46,8 @@ Design around recommended 20 V/3.25 A external PD capability for qualification. 
 - [ ] Idle and workload power characterization (CPU load and desktop idle done December 29; GPU and combined load pending)
 - [ ] LUKS key handling and secure boot audit
 - [x] CPU LLM inference baseline ([results](05-llm-inference.md))
-- [ ] Local agent test with a 4B model ([tools/agent-test](../tools/agent-test/README.md))
+- [x] Local agent test with a 4B model: 8/8 passed ([results](../tools/agent-test/README.md#q8b-results))
+- [ ] Tune llama.cpp thread count for reading speed
 - [ ] NPU inference and efficiency
 - [ ] Hailo-8 PCIe integration
 - [ ] Battery and UPS qualification
