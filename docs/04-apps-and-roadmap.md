@@ -40,8 +40,9 @@ Design around recommended 20 V/3.25 A external PD capability for qualification. 
 - [ ] Vendor vs edge driver comparison
 - [ ] Hardware 4K video decode
 - [ ] Representative CAD and slicer projects
-- [ ] Idle and workload power characterization
+- [ ] Idle and workload power characterization (CPU load and desktop idle done December 29; GPU and combined load pending)
 - [ ] LUKS key handling and secure boot audit
+- [x] CPU LLM inference baseline ([results](05-llm-inference.md))
 - [ ] NPU inference and efficiency
 - [ ] Hailo-8 PCIe integration
 - [ ] Battery and UPS qualification

@@ -1,6 +1,6 @@
 # Radxa Dragon Q8B — Engineering Notes
 
-Hands-on setup, benchmarking, compatibility and power-debug notes for the **Radxa Dragon Q8B (16 GB)**, collected December 22–23, 2026 as part of Project Chimera.
+Hands-on setup, benchmarking, compatibility and power-debug notes for the **Radxa Dragon Q8B (16 GB)**, collected from December 22, 2026 as part of Project Chimera.
 
 These are experimental observations, not a validated hardware qualification report. Observations and hypotheses are distinguished throughout.
 
@@ -14,7 +14,8 @@ These are experimental observations, not a validated hardware qualification repo
 | Wireless | Intel AX210 working on vendor kernel; driver missing on tested edge kernel |
 | Desktop | KDE Plasma and Cinnamon; 1080p and 5120 × 1440 tested |
 | Video | Smooth 4K VP9 software decoding; dedicated decoder pending |
-| Power | Apple 29 W and Radxa 30 W tested; official 65 W qualification pending |
+| Power | Stable through a 5-minute CPU soak on an Anker 100 W PD supply at about 18 V (24 W average, 32.1 W peak); official 65 W qualification pending |
+| Local LLM | Qwen2.5-1.5B q4 at about 24 tok/s on CPU |
 | Bambu Studio | Native aarch64 Flatpak installed; reboot on launch, cause unresolved |
 | NPU / Hailo-8 | Pending |
 
@@ -26,6 +27,8 @@ The Q8B is a candidate primary ARM64 workstation in Chimera, alongside the x86_6
 - [Measured performance and video playback](docs/02-performance.md)
 - [Power supplies, measurements and reboot investigation](docs/03-power-and-stability.md)
 - [Applications, NPU, Chimera integration and test backlog](docs/04-apps-and-roadmap.md)
+- [Local LLM inference on CPU](docs/05-llm-inference.md)
+- [`tools/q8b-watch.sh`](tools/q8b-watch.sh): power, temperature and clock logger
 
 ## Vendor documentation
 

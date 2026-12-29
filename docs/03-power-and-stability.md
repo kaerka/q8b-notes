@@ -1,6 +1,6 @@
 # Power delivery and reboot investigation
 
-_Observed December 22–23, 2026. Cause of resets unresolved._
+_Observed December 22–23, 2026, with a sustained-load test added December 29. Cause of the original resets unresolved._
 
 ## Vendor specifications
 
@@ -13,6 +13,7 @@ _Observed December 22–23, 2026. Cause of resets unresolved._
 | Manhattan 180900 | 100 W | Unstable/unusable power connection; negotiation failure not isolated |
 | Apple A1540 | 29 W (initially mistaken for 67 W) | Boots; two abrupt resets |
 | Radxa USB-C | 30 W | Boots; sustained load not qualified |
+| Anker PowerPort Atom PD 4 | 100 W | About 18 V at the board; stable through a 5-minute CPU soak (December 29) |
 | Recommended Radxa | 65 W | Pending |
 
 Paracable USB-C cable rating and e-marker unverified.
@@ -47,8 +48,32 @@ done
 
 Userspace polling misses short transients. Use remote SSH capture, external PD meter and ideally oscilloscope.
 
+## Sustained CPU load (December 29, 2026)
+
+Anker 100 W supply over USB-C, with the board as its only load. Workload: 100-run [Oktin soak](05-llm-inference.md), about 5 minutes. Logged every 2 seconds with [`tools/q8b-watch.sh`](../tools/q8b-watch.sh), which started partway through, so the figures cover roughly the last 90 seconds of load plus the return to idle.
+
+| Measurement | Idle (desktop running) | Under load |
+|---|---:|---:|
+| System power | about 8.3 W | 24.0 W average, 32.1 W peak |
+| Adapter voltage | 18.39 V | 18.04 V |
+| Lowest system rail | | 8.589 V |
+| Hottest sensor | | 68–71 °C |
+
+- No crash or reset, and no sign of thermal throttling in that window.
+- The adapter voltage fell about 0.35 V for an estimated 0.9 A increase, or roughly 0.4 Ω across cable, connectors and board input. This is an estimate: input current was derived from system power, not measured.
+- By contrast, every attempt on supplies limited to 12 V crashed under load. Higher current at 12 V makes the same resistance cost more, which fits, but the cause is not proven.
+- The board is rated for 20 V but this setup settles at about 18 V. The cable is one suspect. A 240 W-rated cable is on order.
+
+The hwmon sensors give the same kind of data already scaled. Match them by `name`, since `hwmonN` numbering can change between boots:
+
+| hwmon `name` | File | Meaning |
+|---|---|---|
+| `system_power` | `in0_input`, `curr1_input`, `power1_input` | System mV, mA, µW |
+| `adp12v_hwmon` | `in1_input` | Adapter mV |
+
 ## Next steps
 
+- Repeat the soak with the 240 W-rated cable. Check for 20 V and a smaller voltage drop.
 - Qualify official 65 W supply and known 5 A e-marked cable.
 - Measure negotiated voltage, current and power.
 - Verify persistent journal and monitor sudo dmesg -wT remotely.

@@ -1,0 +1,72 @@
+# Local LLM inference on CPU (Oktin)
+
+_Observed December 29, 2026. Upstream receipt: [oktin-labs/oktin#95](https://github.com/oktin-labs/oktin/issues/95)._
+
+[Oktin](https://github.com/oktin-labs/oktin) is a small pure-Rust LLM engine. Its author asked for ARM64 testers because the aarch64 build had only been compiled in CI, never run on a physical board.
+
+## Setup
+
+| Item | Value |
+|---|---|
+| Binary | v0.1.4.1 prebuilt `oktin-linux-aarch64-musl` (`--version` reports 0.1.4) |
+| OS / kernel | Armbian 26.11.3 Resolute, 7.0.11-vendor-sc8280xp |
+| Supply | Anker PowerPort Atom PD 4 (100 W), about 18 V at the board |
+| Backend | CPU only. GPU and NPU not used. |
+| SIMD detected | NEON, fp16, dotprod |
+
+## Results
+
+All q4, CPU.
+
+| Model | Runs | Median decode | Avg time to first token | Peak RSS | Load |
+|---|---:|---:|---:|---:|---:|
+| SmolLM2-135M-Instruct | 3 | 156.95 tok/s | 110 ms | 92 MB | 0.52 s |
+| Qwen2.5-1.5B-Instruct (receipt) | 3 | 24.39 tok/s | 509 ms | 894 MB | 5.7 s |
+| Qwen2.5-1.5B-Instruct (soak) | 100 | 24.13 tok/s | 496 ms | 894 MB | 5.7 s |
+
+The soak took about 5 minutes with no crash or reset. Power and temperature are in [03-power-and-stability.md](03-power-and-stability.md#sustained-cpu-load-december-29-2026).
+
+Qwen2.5-1.5B gave coherent answers. SmolLM2-135M output was repetitive, so treat it as a speed test only.
+
+### Compared with the Cubie A5E
+
+Same binary, models and flags. The A5E (8x Cortex-A55, 4 GB) ran at `nice -n 10` with no heatsink or fan and was probably throttling.
+
+| Model | Q8B | A5E | Ratio |
+|---|---:|---:|---:|
+| SmolLM2-135M | 156.95 tok/s | 26.98 tok/s | 5.8x |
+| Qwen2.5-1.5B | 24.39 tok/s | 4.09 tok/s | 6.0x |
+
+A5E details: [sbc-a5e-notes](https://github.com/kaerka/sbc-a5e-notes#local-llm-test-oktin-2026-12-29).
+
+## Reproduce
+
+```bash
+curl -fLO https://github.com/oktin-labs/oktin/releases/download/v0.1.4.1/oktin-linux-aarch64-musl.tar.gz
+echo "b47ac3708ac5cb6212cbbcb0277feab7f1385da9d4e3ceea318a7dc9f6d5ea82  oktin-linux-aarch64-musl.tar.gz" | sha256sum -c && tar xzf oktin-linux-aarch64-musl.tar.gz
+./oktin pull Qwen/Qwen2.5-1.5B-Instruct
+./oktin bench --model qwen2.5-1.5b-instruct --device cpu --quant q4 --runs 3 --json
+./oktin bench --model qwen2.5-1.5b-instruct --device cpu --quant q4 --soak 100 --json
+./oktin stop
+```
+
+Run [`tools/q8b-watch.sh`](../tools/q8b-watch.sh) in a second terminal to log power, temperature and clocks.
+
+## Safety review
+
+The v0.1.4.1 source was reviewed before running it. No telemetry, credential access or unexpected network calls were found. The only downloads are the Hugging Face pulls the user starts, and the local socket is owner-only (0600). This was a source review, not a formal audit.
+
+## Caveats in Oktin's own checks
+
+From reading the v0.1.4.1 source:
+
+- `oktin parity` passing 18/18 does not validate the ARM kernels. 15 of the 18 operations compare a test vector with itself.
+- The memory bandwidth probe reads far too low: 4.47 GB/s reported, while 24.4 tok/s implies about 21 GB/s.
+- `doctor` reports a thread budget of 6, but the CPU pool appears to default to 7 threads. `OKTIN_THREADS` overrides it.
+
+## Next
+
+- [ ] Thread sweep (4, 6, 7, 8) with `OKTIN_THREADS`
+- [ ] Repeat the soak with the 240 W-rated USB-C cable
+- [ ] Rock 5B (RK3588, 24 GB) and i9-9900K / RTX 4060 Ti comparison
+- [ ] NPU inference (needs different software; Oktin has no NPU backend)
