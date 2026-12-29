@@ -29,6 +29,7 @@ The Q8B is a candidate primary ARM64 workstation in Chimera, alongside the x86_6
 - [Applications, NPU, Chimera integration and test backlog](docs/04-apps-and-roadmap.md)
 - [Local LLM inference on CPU](docs/05-llm-inference.md)
 - [`tools/q8b-watch.sh`](tools/q8b-watch.sh): power, temperature and clock logger
+- [`tools/agent-test`](tools/agent-test/README.md): tool-calling test for local models
 
 ## Vendor documentation
 

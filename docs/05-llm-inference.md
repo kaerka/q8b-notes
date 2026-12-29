@@ -64,6 +64,13 @@ From reading the v0.1.4.1 source:
 - The memory bandwidth probe reads far too low: 4.47 GB/s reported, while 24.4 tok/s implies about 21 GB/s.
 - `doctor` reports a thread budget of 6, but the CPU pool appears to default to 7 threads. `OKTIN_THREADS` overrides it.
 
+## Fit for local agent work
+
+- Oktin's CPU mode is fixed at 2,048 tokens of context. Longer prompts keep the first 4 tokens and roughly the last 1,920, so a system prompt or tool definitions can be lost.
+- The Q8B's NPU is Hexagon v68. llama.cpp's NPU backend starts at v73, so NPU use means Qualcomm's QAIRT/Genie tools and models built for v68.
+- Radxa publishes [20.8 tok/s for Llama 3.2 1B](https://docs.radxa.com/en/dragon/q8b/app-dev/npu-dev/LLM/llama3.2-1b-qairt-v68) on this NPU (1K context). That is not faster than the CPU result above, though the models differ.
+- Next step is llama.cpp on CPU: [tools/agent-test](../tools/agent-test/README.md).
+
 ## Next
 
 - [ ] Thread sweep (4, 6, 7, 8) with `OKTIN_THREADS`
