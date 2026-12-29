@@ -37,6 +37,12 @@ Vendor firmware: ty-a0-gf-a0-89.ucode (89.4d42c933.0), interface wlP6p1s0. Reche
 - Hyprland functional; KDE Plasma installed with kde-plasma-desktop. SDDM Omarchy theme forced Hyprland/UWSM selection; local /etc/sddm.conf.d/zzz-local-theme.conf selecting plasma-chili allowed Plasma Wayland selection.
 - Cinnamon on vendor UFS image; 1920 × 1080 and 5120 × 1440 tested.
 
+## USB-C display output (December 29, 2026)
+
+RayNeo display glasses worked when plugged directly into the Q8B's USB-C DisplayPort Alt Mode port. Browser use (Cursor on the web) and YouTube playback both worked well. The owner's other SBCs had all failed this test.
+
+Not recorded yet: glasses model, OS image and kernel, display mode, power draw, and whether audio and the glasses' sensors work.
+
 ## Encryption
 
 Edge LUKS2 root uses /etc/rootfs.key referenced by crypttab; initramfs contains cryptroot/keyfiles/armbian-root.key and boot partition is unencrypted. PBKDF2 keyslot observed. Offline confidentiality is not established. Secure Boot, TPM and encryption are distinct; test recovery before changing keys.
