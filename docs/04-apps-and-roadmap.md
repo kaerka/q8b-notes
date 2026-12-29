@@ -8,7 +8,7 @@ _Initial evaluation December 22–23, 2026._
 | Brave / Chromium | Tested; software video decoding |
 | Kitty | Installed, preferred over Terminator |
 | Bazaar | Native aarch64 Flatpak installed |
-| Bambu Studio | com.bambulab.BambuStudio/aarch64/stable installed; reboot on launch |
+| Bambu Studio | Flatpak 2.9.2.65. December 29: empty config caused an immediate exit; setup wizard opened after that file was moved aside |
 | ChatGPT | Browser working |
 | FreeCAD, Solidcraft, PrusaSlicer | Actual project tests pending |
 | Cursor desktop | Working and signed in (December 29, 2026). Native arm64 `.deb`, 3.36.4 at install, on Armbian Resolute with kernel 7.0.11 |

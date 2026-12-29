@@ -82,3 +82,14 @@ The hwmon sensors give the same kind of data already scaled. Match them by `name
 - Measure idle, video, CPU, GPU and combined peak consumption.
 
 Avoid deliberate reset reproduction with undersized supplies; abrupt resets can corrupt data.
+
+## Bambu Studio launch, December 29, 2026
+
+After the power problems were fixed, Bambu Studio 2.9.2.65 still never showed a window. A captured launch exited in under a second with:
+
+```text
+GLib-GObject-CRITICAL: invalid (NULL) pointer instance
+GLib-GObject-CRITICAL: g_signal_handlers_disconnect_matched
+```
+
+Software rendering failed the same way. `~/.var/app/com.bambulab.BambuStudio/config/BambuStudio/BambuStudio.conf` was empty. After that file was moved aside, the setup wizard opened. The app then wrote a new config. The earlier reboot on first launch is still unexplained.
