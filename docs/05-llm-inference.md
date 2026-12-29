@@ -91,3 +91,20 @@ Read-only check on Armbian Resolute, kernel 7.0.11. Not ready to run a model yet
 `pmc8280c-thermal` stayed at exactly 88.0 C for three minutes while the CPU averaged about 39 C. The device tree gives this sensor no ADC channel, so it reports coarse alarm steps instead of a live temperature.
 
 Its alarm had fired 16 times since boot, which suggests the chip did get hot enough to reach its first alarm level. When that happened was not recorded. Its warning trips are 95 C and 105 C.
+
+### Thread test stopped by the power chip alarm, December 29, 2026
+
+The first run (8 threads, all cores, 2048-token prompt) was stopped after about 12 seconds of prompt reading, so there are no speed results. It started with the CPU at 37.8 C.
+
+| Measured before the stop | Value |
+|---|---:|
+| Peak CPU temperature | 89.3 C |
+| System power, average / peak | 30.5 W / 37.9 W |
+| Lowest system voltage | 8.598 V |
+| X1C clock | 2995 MHz in 11 of 12 samples |
+| `pmc8280c` reading | 88 C to 92 C |
+| `pmc8280c` alarm count | 16 to 18 |
+
+The alarm is therefore real, and an all-core AI load can trigger it within seconds from a cool start. The board did not reset, and the CPU was back under 41 C about 12 seconds after the stop.
+
+llama.cpp loaded its `armv8.2_2` CPU backend with weight repacking active.
