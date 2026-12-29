@@ -125,3 +125,13 @@ Qwen3.5-4B Q4_K_M, `llama-bench` b13368, desktop in use, no warmup. Each run was
 - The fan control went from about 40% to maximum within 4 seconds of load. RPM is not exposed.
 - After each stop the hottest CPU sensor was back below 45 C in 1 to 3 seconds. That suggests a small hot spot on the X1C cores more than a heat-soaked heatsink.
 - `pmc8280c` never went above 92 C, and the board did not reset.
+
+### Heat limits in Linux, December 29, 2026
+
+Read from the running system (Armbian Resolute, kernel 7.0.11).
+
+- Every CPU sensor has one limit: shutdown at 110 C. Linux does not slow the CPU based on these sensors.
+- The X1C cores are slowed by two other sensors: `vbat-thermal` at 80 C and `pmc8280c-thermal` at 105 C. Nothing in Linux slows the A78C cores for heat.
+- Since boot, Linux had held the X1C cores below full speed for about 211 seconds in total, mostly at 2.7 to 2.9 GHz. The cause and time were not recorded; `vbat` is the likely trigger.
+- The hardware's own limiter had also signalled 874 times for the X1C cores and never for the A78C cores. The count does not show whether heat or current was the cause.
+- The 90 C stop used in the tests above was a cautious choice, 20 C below shutdown.
