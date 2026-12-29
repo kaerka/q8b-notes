@@ -52,7 +52,7 @@ Later `llama-bench` runs on the same model, December 29, 2026:
 | 4 threads, X1C cores | not finished | 7.5 to 8.5 tok/s | 95.0 C while reading, stopped | 31 W |
 | 4 threads, A78C cores (`CPUS=0-3`) | 20.8 to 23.3 tok/s | 7.83 tok/s | 60.5 C | 14 W |
 
-Runs that used the X1C cores were stopped at 90 C or 95 C. The A78C setup is the one that stayed cool. A full agent-test round on `CPUS=0-3` was started and its results were not collected here.
+Runs that used the X1C cores were stopped at 90 C or 95 C. The A78C setup is the one that stayed cool. A full agent-test round on `CPUS=0-3` was not run. The only agent-test result is the morning 8-thread round.
 
 ## Reference results
 

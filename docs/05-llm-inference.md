@@ -174,4 +174,4 @@ That setup wrote about as fast as the X1C cores, used less power, and stayed nea
 
 The owner found the desktop fully responsive during these tests, including with all cores busy, and more usable than the X2L.
 
-Not finished: a full agent-test round on the A78C cores. The NPU is not ready to run a model. The issue reply was left for later.
+Not run: a full agent-test round on the A78C cores. Checked at 11:45 AM ET: no newer results file, and no test server still running. The NPU is not ready to run a model. The issue reply was left for later.
