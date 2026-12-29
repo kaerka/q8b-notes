@@ -139,3 +139,25 @@ Read from the running system (Armbian Resolute, kernel 7.0.11).
 ### Desktop feel under load, December 29, 2026
 
 The owner noticed no effect on the desktop during the thread comparison above, and compared it to a much larger desktop PC. The 8-thread writing runs lasted about 30 seconds each. The reading runs were stopped within seconds, so they are not a real test of this.
+
+After the later 95 C test, the owner still found the desktop fully responsive, and better than the X2L, which feels a little sluggish even when idle.
+
+### Reading speed and the cool setup, December 29, 2026
+
+Same model and tool, with the CPU stop raised to 95 C. 512-token prompts, up to three repetitions, each setup run twice.
+
+| Setup | Reading | Peak CPU | Average board power | Finished |
+|---|---:|---:|---:|---|
+| 8 threads, all cores | 52.0 tok/s (first repetition only) | 95.0 C | 32 W | No, stopped both times |
+| 4 threads, X1C | not measured, below 47.1 tok/s | 95.0 C | 31 W | No, stopped both times |
+| 4 threads, A78C | 20.8 to 23.3 tok/s | 60.5 C | 14 W | Yes, both times |
+
+A 2048-token prompt on the four A78C cores read at 22.7 tok/s and peaked at 59.5 C.
+
+Writing on the four A78C cores: 7.83 tok/s at 17.1 W, peak 55.5 C. The X1C cores wrote at 7.3 to 8.6 tok/s at 27 to 28 W in the earlier test.
+
+- The A78C cores write about as fast as the X1C cores for about 40% less board power.
+- All cores read about twice as fast as the A78C cores, but the X1C cores reach 95 C within seconds.
+- Reading used about the same energy per token in both setups. The A78C setup saves energy only when writing.
+- The hardware limiter signalled 174 more times, only in runs using the X1C cores. Linux's own slowdown never started.
+- Power includes the desktop. The display was switched from the glasses to HDMI around the time of this test.
