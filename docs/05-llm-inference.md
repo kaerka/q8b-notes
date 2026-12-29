@@ -161,3 +161,17 @@ Writing on the four A78C cores: 7.83 tok/s at 17.1 W, peak 55.5 C. The X1C cores
 - Reading used about the same energy per token in both setups. The A78C setup saves energy only when writing.
 - The hardware limiter signalled 174 more times, only in runs using the X1C cores. Linux's own slowdown never started.
 - Power includes the desktop. The display was switched from the glasses to HDMI around the time of this test.
+
+### Wrap-up, December 29, 2026
+
+For a local model that can stay running beside the desktop, use the four A78C cores:
+
+```bash
+CPUS=0-3 ./run.sh 4b --runs 1
+```
+
+That setup wrote about as fast as the X1C cores, used less power, and stayed near 60 C. Reading is about half as fast as a short all-core burst. All-core reading reaches 95 C within seconds, and Linux does not slow the CPU before the 110 C shutdown.
+
+The owner found the desktop fully responsive during these tests, including with all cores busy, and more usable than the X2L.
+
+Not finished: a full agent-test round on the A78C cores. The NPU is not ready to run a model. The issue reply was left for later.

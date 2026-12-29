@@ -42,7 +42,17 @@ December 29, 2026. Armbian Resolute, kernel 7.0.11, automatic thread count, one 
 |---|---:|---:|---:|---:|---:|
 | Qwen3.5-4B Q4_K_M | 8/8 | 55.8 s | 45.3 tok/s | 6.5 tok/s | 7.0 GB |
 
-`long-log` took 221.9 s, about half of the whole round. The board briefly reached about 82 °C and did not reset. Thread count has not been tuned yet.
+`long-log` took 221.9 s, about half of the whole round. The owner saw about 82 °C in btop. There is no power log from that run.
+
+Later `llama-bench` runs on the same model, December 29, 2026:
+
+| Setup | Reading | Writing | Peak CPU | Average board power while reading |
+|---|---:|---:|---:|---:|
+| 8 threads, all cores | 52.0 tok/s, first repetition only | 4.4 to 5.1 tok/s | 95.0 C, stopped | 32 W |
+| 4 threads, X1C cores | not finished | 7.5 to 8.5 tok/s | 95.0 C while reading, stopped | 31 W |
+| 4 threads, A78C cores (`CPUS=0-3`) | 20.8 to 23.3 tok/s | 7.83 tok/s | 60.5 C | 14 W |
+
+Runs that used the X1C cores were stopped at 90 C or 95 C. The A78C setup is the one that stayed cool. A full agent-test round on `CPUS=0-3` was started and its results were not collected here.
 
 ## Reference results
 
