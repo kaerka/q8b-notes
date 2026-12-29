@@ -41,7 +41,16 @@ Vendor firmware: ty-a0-gf-a0-89.ucode (89.4d42c933.0), interface wlP6p1s0. Reche
 
 RayNeo display glasses worked when plugged directly into the Q8B's USB-C DisplayPort Alt Mode port. Browser use (Cursor on the web) and YouTube playback both worked well. The owner's other SBCs had all failed this test.
 
-Not recorded yet: glasses model, OS image and kernel, display mode, power draw, and whether audio and the glasses' sensors work.
+| Item | Result |
+|---|---|
+| OS / kernel | Armbian 26.11.3 Resolute, 7.0.11-vendor-sc8280xp |
+| Connector | `card1-DP-1`, first listed mode 1920x1080 |
+| Audio | Working |
+| Only display | Works with HDMI disconnected, full desktop on the glasses |
+
+Comfort: the edges of the screen are hard to look at, and apps that put new text at the bottom (terminals, chat) keep the eyes there. Keeping windows away from the edges should help; not tested yet.
+
+Not recorded yet: glasses model, refresh rate and power draw.
 
 ## Encryption
 

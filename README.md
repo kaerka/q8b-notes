@@ -13,7 +13,7 @@ These are experimental observations, not a validated hardware qualification repo
 | Storage | WD Black SN750 500 GB NVMe and 128 GB UFS; native boot verified on both |
 | Wireless | Intel AX210 working on vendor kernel; driver missing on tested edge kernel |
 | Desktop | KDE Plasma and Cinnamon; 1080p and 5120 × 1440 tested |
-| USB-C display | RayNeo glasses working over DisplayPort Alt Mode |
+| USB-C display | RayNeo glasses working over DisplayPort Alt Mode, with audio, as the only display |
 | Video | Smooth 4K VP9 software decoding; dedicated decoder pending |
 | Power | Stable through a 5-minute CPU soak on an Anker 100 W PD supply at about 18 V (24 W average, 32.1 W peak); official 65 W qualification pending |
 | Local LLM | Qwen2.5-1.5B q4 at about 24 tok/s on CPU |
