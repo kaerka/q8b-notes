@@ -30,7 +30,7 @@ Qwen2.5-1.5B gave coherent answers. SmolLM2-135M output was repetitive, so treat
 
 ### Compared with the Cubie A5E
 
-Same binary, models and flags. The A5E (8x Cortex-A55, 4 GB) ran at `nice -n 10` with no heatsink or fan and was probably throttling.
+Same binary, models and flags. The A5E (8x Cortex-A55, 4 GB) ran at `nice -n 10` with no heatsink or fan, and its clocks dropped as it passed 90 °C.
 
 | Model | Q8B | A5E | Ratio |
 |---|---:|---:|---:|
