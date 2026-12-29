@@ -11,8 +11,11 @@ _Initial evaluation December 22–23, 2026._
 | Bambu Studio | com.bambulab.BambuStudio/aarch64/stable installed; reboot on launch |
 | ChatGPT | Browser working |
 | FreeCAD, Solidcraft, PrusaSlicer | Actual project tests pending |
-| Cursor, VS Code, KiCad, containers | Pending |
+| Cursor desktop | Working and signed in (December 29, 2026). Native arm64 `.deb`, 3.36.4 at install, on Armbian Resolute with kernel 7.0.11 |
+| VS Code, KiCad, containers | Pending |
 | Fusion 360 | No native Linux ARM64 expectation |
+
+The Cursor `.deb` adds its own apt repository. Do not also add the repository by hand from the online instructions: the two entries use different key paths, and apt then stops with a `Conflicting values set for option Signed-By` error.
 
 ## Accelerators
 
