@@ -140,7 +140,7 @@ Read from the running system (Armbian Resolute, kernel 7.0.11).
 
 The owner noticed no effect on the desktop during the thread comparison above, and compared it to a much larger desktop PC. The 8-thread writing runs lasted about 30 seconds each. The reading runs were stopped within seconds, so they are not a real test of this.
 
-After the later 95 C test, the owner still found the desktop fully responsive, and better than the X2L, which feels a little sluggish even when idle.
+After the later tests, the owner found the Q8B snappy even at 100% CPU load. The X2L feels sluggish even with no load.
 
 ### Reading speed and the cool setup, December 29, 2026
 
@@ -172,6 +172,6 @@ CPUS=0-3 ./run.sh 4b --runs 1
 
 That setup wrote about as fast as the X1C cores, used less power, and stayed near 60 C. Reading is about half as fast as a short all-core burst. All-core reading reaches 95 C within seconds, and Linux does not slow the CPU before the 110 C shutdown.
 
-The owner found the desktop fully responsive during these tests, including with all cores busy, and more usable than the X2L.
+The owner found the Q8B snappy during these tests, including at 100% CPU load. The X2L feels sluggish even with no load.
 
 Not run: a full agent-test round on the A78C cores. Checked at 11:45 AM ET: no newer results file, and no test server still running. The NPU is not ready to run a model. The issue reply was left for later.
