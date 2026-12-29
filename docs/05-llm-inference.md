@@ -108,3 +108,20 @@ The first run (8 threads, all cores, 2048-token prompt) was stopped after about 
 The alarm is therefore real, and an all-core AI load can trigger it within seconds from a cool start. The board did not reset, and the CPU was back under 41 C about 12 seconds after the stop.
 
 llama.cpp loaded its `armv8.2_2` CPU backend with weight repacking active.
+
+### Thread comparison, December 29, 2026
+
+Qwen3.5-4B Q4_K_M, `llama-bench` b13368, desktop in use, no warmup. Each run was set to stop if any CPU sensor reached 90 C.
+
+| Writing (64 tokens x2) | First run | Repeat | Peak CPU |
+|---|---:|---:|---:|
+| 4 threads, X1C cores only | 8.52 tok/s | 7.47 tok/s | 75.9 C |
+| 6 threads, X1C + 2 A78C | 6.76 tok/s | not repeated | 68.5 C |
+| 8 threads, all cores | 4.43 tok/s | 5.08 tok/s | 71.2 C |
+
+- Four X1C threads wrote faster than eight threads in every repetition. Four against six is not settled, because the gap is smaller than the variation between repeats.
+- Background desktop load varied between runs and probably explains part of that variation.
+- **No reading speeds.** All five 512-token reading runs reached 90 C within 1 to 6 seconds, including both with four threads. Peak board power was 43.7 W.
+- The fan control went from about 40% to maximum within 4 seconds of load. RPM is not exposed.
+- After each stop the hottest CPU sensor was back below 45 C in 1 to 3 seconds. That suggests a small hot spot on the X1C cores more than a heat-soaked heatsink.
+- `pmc8280c` never went above 92 C, and the board did not reset.
