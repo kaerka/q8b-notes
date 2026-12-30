@@ -99,7 +99,17 @@ Software rendering failed the same way. `~/.var/app/com.bambulab.BambuStudio/con
 
 ## Load test with the inline meter, December 29, 2026
 
-All 8 cores, Qwen3.5-4B, 2048-token prompt. The run started at 10:21:54 PM ET and was stopped at 10:22:27 PM ET when a CPU sensor reached 95 C. Inline meter photos are still needed.
+All 8 cores, Qwen3.5-4B, 2048-token prompt. The run started at 10:21:54 PM ET and was stopped at 10:22:27 PM ET when a CPU sensor reached 95 C. Inline meter readings observed by the owner, in the order seen. Readings outside this set were outside the test period. These are snapshots, not a continuous log, so the highest sample may have been missed.
+
+| Meter voltage | Meter current | Calculated power |
+|---:|---:|---:|
+| 19.61 V | 0.256 A | 5.0 W |
+| 19.44 V | 1.694 A | 32.9 W |
+| 19.43 V | 1.831 A | 35.6 W |
+| 19.42 V | 1.544 A | 30.0 W |
+| 19.56 V | 0.344 A | 6.7 W |
+
+The meter stayed between 19.42 V and 19.61 V. From the lowest-current sample to the highest-current sample, voltage fell 0.19 V while current rose 1.58 A, about 0.12 ohm. The board's `adp12v` sensor read 18.52 V at idle and 18.00 V under load, about 1.1 to 1.4 V below the meter. The board's `system_power` peak was 43.8 W, higher than the highest meter sample of 35.6 W. Those two power figures are not the same measurement, and the meter samples may have missed the peak.
 
 | Board sensor | Idle before | During load | Idle after |
 |---|---:|---:|---:|
