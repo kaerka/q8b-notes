@@ -118,3 +118,15 @@ The meter stayed between 19.42 V and 19.61 V. From the lowest-current sample to 
 | Hottest CPU | | 95.0 C | |
 
 The same evening, before this load, the inline meter read 19.57 to 19.60 V. The board sensor remains about 1 V below a real 20 V class reading.
+
+## Why the kernel reports about 18 V, December 29, 2026
+
+Read at 10:34 PM ET, idle, about 6.0 W. The inline meter was not read again at the same moment.
+
+- `adp12v_hwmon` `in1_input` was 18504, which is 18.504 V.
+- The matching IIO channel `voltage-divider-adp12v` reported raw 1542 and scale 12. 1542 x 12 = 18504, so the hwmon value is just that product.
+- The live device tree sets `full-ohms = <120000>` and `output-ohms = <10000>`, a ratio of 12. The ADC channel is `adp12v_det`, with pre-scaling 1/1.
+
+The kernel arithmetic is consistent. The displayed voltage is low because the device tree multiplies by 12. Using the earlier meter reading of about 19.6 V and this ADC reading, the implied ratio is about 12.7, not 12.0.
+
+The upstream device-tree patch comments that R470 is 110K in series with R471 at 10K. The published schematic v1.30 lists R470 as 200K 1% and R471 as 10K 1%, and lists a separate R412 as 110K 1%. The schematic text extract does not by itself prove those resistors are the divider. Applying 21x to the current ADC reading would give about 32 V, which this input cannot be. The resistor values on this board are therefore still unconfirmed. The practical result is unchanged: the meter showed about 20 V, and the kernel reading is a scale error.
