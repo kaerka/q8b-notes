@@ -62,7 +62,9 @@ Anker 100 W supply over USB-C, with the board as its only load. Workload: 100-ru
 - No crash or reset, and no sign of thermal throttling in that window.
 - The adapter voltage fell about 0.35 V for an estimated 0.9 A increase, or roughly 0.4 Ω across cable, connectors and board input. This is an estimate: input current was derived from system power, not measured.
 - By contrast, every attempt on supplies limited to 12 V crashed under load. Higher current at 12 V makes the same resistance cost more, which fits, but the cause is not proven.
-- The board is rated for 20 V but this setup settles at about 18 V. The cable is one suspect. A 240 W-rated cable is on order.
+- The board is rated for 20 V but this setup settles at about 18 V. The cable was one suspect.
+- December 29 evening: a 240 W Anker USB-C cable was fitted and the adapter reading was still about 18 V. The cable is therefore unlikely to be the reason for that reading.
+- The Anker PowerPort Atom PD 4 advertises 5 V, 9 V, 15 V and 20 V, including 20 V at 5 A. USB PD has no 18 V fixed profile. The `adp12v` sensor name and the earlier notes already mark this reading as unverified against the real PD contract.
 
 The hwmon sensors give the same kind of data already scaled. Match them by `name`, since `hwmonN` numbering can change between boots:
 
@@ -73,7 +75,7 @@ The hwmon sensors give the same kind of data already scaled. Match them by `name
 
 ## Next steps
 
-- Repeat the soak with the 240 W-rated cable. Check for 20 V and a smaller voltage drop.
+- Repeat the soak with the 240 W-rated cable. The idle adapter reading stayed about 18 V; a meter at the connector is still needed to see whether the contract is 20 V.
 - Qualify official 65 W supply and known 5 A e-marked cable.
 - Measure negotiated voltage, current and power.
 - Verify persistent journal and monitor sudo dmesg -wT remotely.
