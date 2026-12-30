@@ -96,3 +96,15 @@ GLib-GObject-CRITICAL: g_signal_handlers_disconnect_matched
 ```
 
 Software rendering failed the same way. `~/.var/app/com.bambulab.BambuStudio/config/BambuStudio/BambuStudio.conf` was empty. After that file was moved aside, the setup wizard opened. The app then wrote a new config. The earlier reboot on first launch is still unexplained.
+
+## Load test with the inline meter, December 29, 2026
+
+All 8 cores, Qwen3.5-4B, 2048-token prompt. The run started at 10:21:54 PM ET and was stopped at 10:22:27 PM ET when a CPU sensor reached 95 C. Inline meter photos are still needed.
+
+| Board sensor | Idle before | During load | Idle after |
+|---|---:|---:|---:|
+| Adapter voltage (`adp12v`) | 18.52 V | sagged to 18.00 V | 18.47 V |
+| System power | | peak 43.8 W | |
+| Hottest CPU | | 95.0 C | |
+
+The same evening, before this load, the inline meter read 19.57 to 19.60 V. The board sensor remains about 1 V below a real 20 V class reading.
