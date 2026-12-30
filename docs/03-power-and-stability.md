@@ -65,6 +65,7 @@ Anker 100 W supply over USB-C, with the board as its only load. Workload: 100-ru
 - The board is rated for 20 V but this setup settles at about 18 V. The cable was one suspect.
 - December 29 evening: a 240 W Anker USB-C cable was fitted and the adapter reading was still about 18 V. The cable is therefore unlikely to be the reason for that reading.
 - The Anker PowerPort Atom PD 4 advertises 5 V, 9 V, 15 V and 20 V, including 20 V at 5 A. USB PD has no 18 V fixed profile. The `adp12v` sensor name and the earlier notes already mark this reading as unverified against the real PD contract.
+- December 29, 10:12 PM ET: an inline Makerfire USB-C meter between the supply and the board read 19.57 to 19.60 V, changing by a few hundredths of a volt from second to second. The meter model was not recorded yet. The supply is delivering about 20 V. The board's `adp12v` reading of about 18 V is low by roughly 1.6 V.
 
 The hwmon sensors give the same kind of data already scaled. Match them by `name`, since `hwmonN` numbering can change between boots:
 
@@ -75,9 +76,9 @@ The hwmon sensors give the same kind of data already scaled. Match them by `name
 
 ## Next steps
 
-- Repeat the soak with the 240 W-rated cable. The idle adapter reading stayed about 18 V; a meter at the connector is still needed to see whether the contract is 20 V.
+- Repeat the soak with the 240 W-rated cable and the inline meter. Record meter voltage, current and watts under load, and compare them with the board's `adp12v` reading.
 - Qualify official 65 W supply and known 5 A e-marked cable.
-- Measure negotiated voltage, current and power.
+- Measure negotiated voltage, current and power. Idle meter voltage is about 19.6 V; load current and watts are still unrecorded.
 - Verify persistent journal and monitor sudo dmesg -wT remotely.
 - Compare Bambu software rendering (flatpak run --env=LIBGL_ALWAYS_SOFTWARE=1 com.bambulab.BambuStudio) with default rendering.
 - Compare vendor and edge images under equivalent power/load.
